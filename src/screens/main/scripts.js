@@ -20,7 +20,12 @@ updateRegisters.addEventListener("click", async () => {
     })
     .catch((error) => {
       console.error("Error:", error);
-      alert("Erro ao atualizar os registros. Tente mais tarde.");
+      alert(
+        `${error.message.replace(
+          "Error invoking remote method 'updateAuctionProperties': Error: ",
+          ""
+        )}`
+      );
       window.api.reloadApp();
     });
 });

@@ -35,6 +35,33 @@ class SaveAuctionProperties {
     console.log("Finish rows details...");
   }
 
+  validateFileContent(data) {
+    const errorMessage =
+      "Arquivo inválido ou vazio, verifique o conteúdo do arquivo no site da Caixa.";
+    if (!data || data.length < 1) {
+      throw new Error(errorMessage);
+    }
+    const hasColums =
+      data[0].hasOwnProperty("number_property") &&
+      data[0].hasOwnProperty("uf") &&
+      data[0].hasOwnProperty("city") &&
+      data[0].hasOwnProperty("neighborhood") &&
+      data[0].hasOwnProperty("address") &&
+      data[0].hasOwnProperty("price") &&
+      data[0].hasOwnProperty("appraisal_value") &&
+      data[0].hasOwnProperty("discount") &&
+      data[0].hasOwnProperty("property_type") &&
+      data[0].hasOwnProperty("description") &&
+      data[0].hasOwnProperty("sale_method") &&
+      data[0].hasOwnProperty("access_link") &&
+      data[0].hasOwnProperty("accept_financing") &&
+      data[0].hasOwnProperty("photo_link") &&
+      data[0].hasOwnProperty("registration_property_link");
+    if (!hasColums) {
+      throw new Error(errorMessage);
+    }
+  }
+
   async retryData() {
     if (this._timeoutData.length > 0 && this._retries >= this._maxRetries) {
       console.log(`Retring data time: ${this._retries}`);

@@ -14,6 +14,7 @@ class CompareUpdateAuctionPropertiesUseCase extends SaveAuctionProperties {
     this._retries = 0;
     const allDataOld = {};
     const allData = [];
+    const newData = [];
     const oldNumbersProperty = {};
     const newNumbersProperty = {};
     const deleteNumbersProperty = [];
@@ -93,6 +94,25 @@ class CompareUpdateAuctionPropertiesUseCase extends SaveAuctionProperties {
           ) {
             newNumbersProperty[number_property] = true;
             const property_type = description.split(",")[0];
+            newData.push(
+              trimObject({
+                number_property,
+                uf,
+                city,
+                neighborhood,
+                address,
+                price: convertInteger(price),
+                appraisal_value: convertInteger(appraisal_value),
+                discount: convertInteger(discount),
+                property_type,
+                description,
+                sale_method,
+                access_link,
+                accept_financing: false,
+                photo_link: "",
+                registration_property_link: "",
+              })
+            );
             const propertyOld = allDataOld[number_property];
             const hasDifference =
               propertyOld &&
@@ -132,6 +152,7 @@ class CompareUpdateAuctionPropertiesUseCase extends SaveAuctionProperties {
           }
         },
       });
+      this.validateFileContent(newData);
       await this.setDetails(allData);
       await this.delete({
         oldNumbersProperty,

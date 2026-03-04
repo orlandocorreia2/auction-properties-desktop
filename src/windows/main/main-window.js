@@ -45,10 +45,24 @@ const mainWindow = () => {
         label: "Ajuda",
         submenu: [
           {
-            label: "Docs",
+            label: "Plataforma",
             click: () => {
               shell
-                .openExternal("https://www.electronjs.org/pt/docs/latest/")
+                .openExternal(
+                  "https://www.meuleilaoonline.com/dashboard?page=1&qtdItemsPerPage=10&orderBy=discount&orderByDirection=desc"
+                )
+                .catch((err) => {
+                  console.error("Failed to open external link:", err);
+                });
+            },
+          },
+          {
+            label: "Venda Imóveis Caixa",
+            click: () => {
+              shell
+                .openExternal(
+                  "https://venda-imoveis.caixa.gov.br/sistema/download-lista.asp"
+                )
                 .catch((err) => {
                   console.error("Failed to open external link:", err);
                 });

@@ -61,6 +61,7 @@ class UpdateAuctionPropertiesUseCase extends SaveAuctionProperties {
           }
         },
       });
+      this.validateFileContent(allData);
       await this.setDetails(allData);
       await prisma.auctionProperty.deleteMany();
       await prisma.auctionProperty.createMany({ data: allData });
